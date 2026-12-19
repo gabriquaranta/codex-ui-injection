@@ -22,11 +22,11 @@ export const workspaceBackgroundModule: UiModule = {
   activate(context) {
     let disposed = false;
     void loadBackground().then((image) => {
-      if (!disposed) context.setWorkspaceBackground(image, 30);
+      if (!disposed) context.setWorkspaceBackground(image, 45);
     }).catch((error: unknown) => console.error("Could not load workspace background:", error));
     return () => {
       disposed = true;
-      context.setWorkspaceBackground(null, 30);
+      context.setWorkspaceBackground(null, 45);
     };
   },
 };

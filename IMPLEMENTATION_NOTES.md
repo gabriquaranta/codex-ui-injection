@@ -357,3 +357,7 @@ Do not record session-specific target IDs as stable facts. Label unverified idea
 ### Clear the chat bottom edge: 2026-12-10
 
 - Live CDP found a white gradient and solid fill on the timeline footer in a regular chat, where the Home-only override did not match. The shell surface backing also drew a 0.5 CSS px inset outline. Version 0.1.112 clears those layers when the workspace background is active. After injection, computed styles confirmed the clears and a renderer screenshot showed the image reaching the bottom edge without the line. All 40 tests, type-check, and build passed.
+
+### Workspace background visibility
+
+- The workspace module passes image opacity to the adapter, which overlays the app surface color at the remaining percentage. Version 0.1.113 raises image opacity from 30% to 45% so more of the image is visible. Code inspection and automated checks verify the setting; live appearance and text contrast are unverified.
