@@ -361,3 +361,8 @@ Do not record session-specific target IDs as stable facts. Label unverified idea
 ### Workspace background visibility
 
 - The workspace module passes image opacity to the adapter, which overlays the app surface color at the remaining percentage. Version 0.1.113 raises image opacity from 30% to 45% so more of the image is visible. Code inspection and automated checks verify the setting; live appearance and text contrast are unverified.
+
+### Restore workspace background after the renderer update: 2026-12-23
+
+- Live CDP on ChatGPT 26.1218.42203 found that `[data-app-shell-surface-backing="true"]::before` paints an opaque white background over the main workspace. Version 0.1.114 clears that pseudo-element only while the workspace background is active; image opacity and lifecycle are unchanged.
+- After live injection without a restart, CDP reported a transparent `::before` and an active background marker. A renderer screenshot showed the image across the home workspace with readable text. All 40 tests, type-check, and build passed. A regular chat and other themes were not visually checked.

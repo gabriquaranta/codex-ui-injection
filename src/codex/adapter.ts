@@ -51,6 +51,9 @@ export class CodexAdapter {
       :root[data-codex-ui-workspace-background] [data-app-shell-page-surface="true"] {
         background-image: none !important;
       }
+      :root[data-codex-ui-workspace-background] [data-app-shell-surface-backing="true"]::before {
+        background: transparent !important;
+      }
       :root[data-codex-ui-workspace-background] [data-app-shell-surface-backing="true"]::after {
         box-shadow: none !important;
       }
